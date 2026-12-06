@@ -73,7 +73,7 @@ mod wasm_runtime {
         });
 
         let mut app = crate::router::build_router();
-        let response = app.call(req).await.map_err(|err| Error::RustError(err.to_string()))?;
+        let Ok(response) = app.call(req).await;
 
         CF_ENV.with(|cell| {
             *cell.borrow_mut() = None;
