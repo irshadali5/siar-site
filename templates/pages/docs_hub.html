@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero" style="padding: 44px 0 28px;">
+  <div class="container">
+    <div class="pill">
+      <span class="pulse-dot"></span>
+      Markdown Knowledge Hub • Live HTMX Search
+    </div>
+    <h1 class="hero-title" style="font-size: 2.3rem; margin-bottom: 10px;">
+      SIAR Architecture &amp; <span class="gradient-text">Technical Documentation</span>
+    </h1>
+    <p class="hero-subtitle" style="max-width: 740px; margin-bottom: 24px;">
+      All markdown files remain intact with their original filenames and contents, rendered on-demand at the Cloudflare edge via Axum, Askama, and pulldown-cmark.
+    </p>
+
+    <div class="grid-3">
+      <a href="/docs/sys-arch" class="card">
+        <div class="card-kicker">sys-arch/*.md</div>
+        <h3 class="card-title">System Architecture</h3>
+        <p class="card-text">{{ sys_arch_count }} original markdown specifications</p>
+      </a>
+
+      <a href="/docs/wiki" class="card">
+        <div class="card-kicker">wiki/*.md</div>
+        <h3 class="card-title">Technical Wiki</h3>
+        <p class="card-text">{{ wiki_count }} original markdown guides</p>
+      </a>
+
+      <a href="/docs/articles" class="card">
+        <div class="card-kicker">docs/*.md &amp; root/*.md</div>
+        <h3 class="card-title">Design Docs &amp; Articles</h3>
+        <p class="card-text">{{ articles_count }} original markdown documents</p>
+      </a>
+    </div>
+
+    <div style="margin-top: 28px;">
+      <label for="docs-search-input" style="display: block; font-size: 0.84rem; color: var(--text-muted); margin-bottom: 8px;">
+        Search across all {{ total_count }} Markdown documents:
+      </label>
+      <input
+        id="docs-search-input"
+        type="search"
+        name="q"
+        class="docs-filter-input"
+        style="padding: 12px 16px; font-size: 0.94rem;"
+        placeholder="Type to search (e.g., OpenMLS, DTN, QUIC, Android, Postcard, ZKP)..."
+        hx-get="/htmx/docs/search"
+        hx-trigger="input changed delay:200ms, search"
+        hx-target="#docs-search-results"
+        hx-select="unset"
+        hx-swap="innerHTML"
+      >
+    </div>
+
+    <div id="docs-search-results">
+      {% include "partials/doc_search_results.html" %}
+    </div>
+  </div>
+</section>
+{% endblock %}

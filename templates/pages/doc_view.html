@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+  <div class="docs-shell">
+    <aside class="docs-sidebar" aria-label="Documentation Navigation">
+      <div class="docs-sidebar-header">
+        <span class="docs-sidebar-title">{{ collection_label }}</span>
+        <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--siar-text-muted);">{{ sidebar_docs.len() }} files</span>
+      </div>
+
+      <div style="display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap;">
+        <a href="/docs/sys-arch" class="btn btn-sm {% if active_collection == "sys-arch" %}btn-primary{% else %}btn-secondary{% endif %}" style="padding: 4px 8px; font-size: 0.75rem;">Sys-Arch</a>
+        <a href="/docs/wiki" class="btn btn-sm {% if active_collection == "wiki" %}btn-primary{% else %}btn-secondary{% endif %}" style="padding: 4px 8px; font-size: 0.75rem;">Wiki</a>
+        <a href="/docs/articles" class="btn btn-sm {% if active_collection == "articles" %}btn-primary{% else %}btn-secondary{% endif %}" style="padding: 4px 8px; font-size: 0.75rem;">Articles</a>
+      </div>
+
+      <input
+        type="search"
+        class="docs-filter-input"
+        placeholder="Filter sidebar..."
+        oninput="var q=this.value.toLowerCase(); document.querySelectorAll('#docs-sidebar-list li').forEach(function(li){ li.style.display = li.textContent.toLowerCase().includes(q) ? '' : 'none'; });"
+      >
+
+      <ul id="docs-sidebar-list" class="docs-nav-list">
+        {% for item in sidebar_docs %}
+        <li>
+          <a href="{{ item.url_path }}"
+             hx-get="{{ item.url_path }}"
+             hx-target="#doc-article-container"
+             hx-select="unset"
+             hx-swap="innerHTML show:window:top"
+             hx-push-url="true"
+             class="docs-nav-link {% if item.rel_path == doc.rel_path %}active{% endif %}"
+             onclick="document.querySelectorAll('#docs-sidebar-list .docs-nav-link').forEach(function(a){a.classList.remove('active')}); this.classList.add('active');">
+            {{ item.title }}
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+    </aside>
+
+    <div id="doc-article-container">
+      {% include "partials/doc_article.html" %}
+    </div>
+  </div>
+</div>
+{% endblock %}
