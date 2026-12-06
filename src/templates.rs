@@ -19,6 +19,34 @@ impl<T: Template> IntoResponse for HtmlTemplate<T> {
     }
 }
 
+pub struct PageCard {
+    pub kicker: &'static str,
+    pub title: &'static str,
+    pub text: &'static str,
+    pub code: &'static str,
+    pub badge: &'static str,
+    pub badge_class: &'static str,
+    pub cta_href: &'static str,
+    pub cta_label: &'static str,
+    pub cta_class: &'static str,
+}
+
+impl PageCard {
+    pub const fn new(kicker: &'static str, title: &'static str, text: &'static str) -> Self {
+        Self {
+            kicker,
+            title,
+            text,
+            code: "",
+            badge: "",
+            badge_class: "",
+            cta_href: "",
+            cta_label: "",
+            cta_class: "btn-secondary",
+        }
+    }
+}
+
 #[derive(Template)]
 #[template(path = "pages/index.html")]
 pub struct IndexTemplate {
@@ -27,10 +55,19 @@ pub struct IndexTemplate {
 }
 
 #[derive(Template)]
-#[template(path = "pages/guide.html")]
-pub struct GuideTemplate {
+#[template(path = "pages/section_page.html")]
+pub struct SectionPageTemplate {
     pub page_title: &'static str,
     pub page_description: &'static str,
+    pub narrow: bool,
+    pub kicker: &'static str,
+    pub heading: &'static str,
+    pub heading_accent: &'static str,
+    pub subtitle: &'static str,
+    pub columns: u8,
+    pub cards: Vec<PageCard>,
+    pub footer_href: &'static str,
+    pub footer_label: &'static str,
 }
 
 #[derive(Template)]
@@ -41,57 +78,8 @@ pub struct PackagesTemplate {
 }
 
 #[derive(Template)]
-#[template(path = "pages/plugins.html")]
-pub struct PluginsTemplate {
-    pub page_title: &'static str,
-    pub page_description: &'static str,
-}
-
-#[derive(Template)]
 #[template(path = "pages/simulator.html")]
 pub struct SimulatorTemplate {
-    pub page_title: &'static str,
-    pub page_description: &'static str,
-}
-
-#[derive(Template)]
-#[template(path = "pages/verify.html")]
-pub struct VerifyTemplate {
-    pub page_title: &'static str,
-    pub page_description: &'static str,
-}
-
-#[derive(Template)]
-#[template(path = "pages/infra.html")]
-pub struct InfraTemplate {
-    pub page_title: &'static str,
-    pub page_description: &'static str,
-}
-
-#[derive(Template)]
-#[template(path = "pages/offline.html")]
-pub struct OfflineTemplate {
-    pub page_title: &'static str,
-    pub page_description: &'static str,
-}
-
-#[derive(Template)]
-#[template(path = "pages/pipeline.html")]
-pub struct PipelineTemplate {
-    pub page_title: &'static str,
-    pub page_description: &'static str,
-}
-
-#[derive(Template)]
-#[template(path = "pages/roadmap.html")]
-pub struct RoadmapTemplate {
-    pub page_title: &'static str,
-    pub page_description: &'static str,
-}
-
-#[derive(Template)]
-#[template(path = "pages/portal.html")]
-pub struct PortalTemplate {
     pub page_title: &'static str,
     pub page_description: &'static str,
 }
