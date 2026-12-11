@@ -47,39 +47,39 @@ SIAR is a production-grade, decentralized, local-first communication system engi
 
 | Part | Specification Document | Primary Crate / Domain | Core Focus |
 | :---: | :--- | :--- | :--- |
-| **01** | [`01-protocol-extension-system-architecture.md`](file:///home/irshad/Projects/siar/Spec 01-protocol-extension-system-architecture.md) | `siar-protocol-ext` | Protocol negotiation, extension descriptors & versioning |
-| **02** | [`02-multi-device-identity-architecture.md`](file:///home/irshad/Projects/siar/Spec 02-multi-device-identity-architecture.md) | `siar-identity-multidevice` | Account root authority, device certs & revocation |
-| **03** | [`03-transport-routing-policy-engine-architecture.md`](file:///home/irshad/Projects/siar/Spec 03-transport-routing-policy-engine-architecture.md) | `siar-routing` | Dynamic link scoring, path selection & failover |
-| **04** | [`04-offline-event-log-architecture.md`](file:///home/irshad/Projects/siar/Spec 04-offline-event-log-architecture.md) | `siar-storage`, `siar-messaging` | Transactional outbox, event ordering & delivery states |
-| **05** | [`05-robust-file-blob-subsystem-architecture.md`](file:///home/irshad/Projects/siar/Spec 05-robust-file-blob-subsystem-architecture.md) | `siar-storage` | BLAKE3 chunking, resumable transfers & deduplication |
-| **06** | [`06-dtn-store-carry-forward-architecture.md`](file:///home/irshad/Projects/siar/Spec 06-dtn-store-carry-forward-architecture.md) | `siar-dtn` | Delay-tolerant routing, epidemic anti-entropy & quotas |
-| **07** | [`07-capability-negotiation-architecture.md`](file:///home/irshad/Projects/siar/Spec 07-capability-negotiation-architecture.md) | `siar-protocol` | Runtime capability exchange & transport handoffs |
-| **08** | [`08-resource-limits-backpressure-architecture.md`](file:///home/irshad/Projects/siar/Spec 08-resource-limits-backpressure-architecture.md) | `siar-routing`, `siar-storage` | Token-bucket rate limiting, backpressure & DoS defense |
-| **09** | [`09-crash-recovery-architecture.md`](file:///home/irshad/Projects/siar/Spec 09-crash-recovery-architecture.md) | `siar-storage`, `apps/desktop` | WAL recovery, panic hooks & corrupted state isolation |
-| **10** | [`10-fuzzing-protocol-test-suite-architecture.md`](file:///home/irshad/Projects/siar/Spec 10-fuzzing-protocol-test-suite-architecture.md) | `fuzz/`, `tests/` | Protocol fuzzers, property tests & network simulator |
-| **11** | [`11-relay-self-hosted-infrastructure-architecture.md`](file:///home/irshad/Projects/siar/Spec 11-relay-self-hosted-infrastructure-architecture.md) | `apps/relay` | Self-hosted Iroh relays & encrypted mailbox servers |
-| **12** | [`12-multipath-networking-architecture.md`](file:///home/irshad/Projects/siar/Spec 12-multipath-networking-architecture.md) | `siar-connectivity` | Concurrent link scheduling, link bonding & migration |
-| **13** | [`13-battery-aware-scheduling-architecture.md`](file:///home/irshad/Projects/siar/Spec 13-battery-aware-scheduling-architecture.md) | `siar-connectivity` | Power budgets, scan duty cycling & thermal throttling |
-| **14** | [`14-proximity-abstraction-architecture.md`](file:///home/irshad/Projects/siar/Spec 14-proximity-abstraction-architecture.md) | `siar-transport-*` | Bluetooth Classic, BLE GATT, Wi-Fi Direct & Aware |
-| **15** | [`15-qr-nfc-bootstrap-pairing-architecture.md`](file:///home/irshad/Projects/siar/Spec 15-qr-nfc-bootstrap-pairing-architecture.md) | `siar-identity-multidevice` | Out-of-band QR/NFC device linking & SAS verification |
-| **16** | [`16-daemon-headless-runtime-architecture.md`](file:///home/irshad/Projects/siar/Spec 16-daemon-headless-runtime-architecture.md) | `apps/emergency-node` | Headless service runtime, systemd integration & IPC |
-| **17** | [`17-emergency-priority-classes-architecture.md`](file:///home/irshad/Projects/siar/Spec 17-emergency-priority-classes-architecture.md) | `siar-emergency` | P0–P4 priority queues, emergency preemption & SOS |
-| **18** | [`18-network-diagnostics-path-visualization-architecture.md`](file:///home/irshad/Projects/siar/Spec 18-network-diagnostics-path-visualization-architecture.md) | `siar-ui-state` | RTT metrics, path trace graph exporter & diagnostics |
-| **19** | [`19-c-abi-ffi-architecture.md`](file:///home/irshad/Projects/siar/Spec 19-c-abi-ffi-architecture.md) | `crates/siar-ffi` | Stable C ABI, memory ownership & UniFFI bridge |
-| **20** | [`20-embedded-linux-node-architecture.md`](file:///home/irshad/Projects/siar/Spec 20-embedded-linux-node-architecture.md) | `apps/emergency-node` | OpenWrt/Raspberry Pi embedded appliance builds |
-| **21** | [`21-third-party-protocol-extensions-architecture.md`](file:///home/irshad/Projects/siar/Spec 21-third-party-protocol-extensions-architecture.md) | `siar-protocol-ext` | Manifest signing, dynamic extensibility & sandboxing |
-| **22** | [`22-wasm-compatible-components-architecture.md`](file:///home/irshad/Projects/siar/Spec 22-wasm-compatible-components-architecture.md) | `crates/siar-wasm` | WebAssembly compilation targets & browser runtime |
-| **23** | [`23-external-interoperability-suite-architecture.md`](file:///home/irshad/Projects/siar/Spec 23-external-interoperability-suite-architecture.md) | `tests/conformance` | Matrix/Bifrost/RFC bridge conformance testing suite |
-| **24** | [`24-plugin-module-ecosystem-architecture.md`](file:///home/irshad/Projects/siar/Spec 24-plugin-module-ecosystem-architecture.md) | `siar-plugin` | Wasmtime plugin host, permission grants & isolation |
-| **25** | [`25-android-direct-hardware-surface-zero-copy-media-architecture.md`](file:///home/irshad/Projects/siar/Spec 25-android-direct-hardware-surface-zero-copy-media-architecture.md) | `siar-media-android` | Android MediaCodec zero-copy Surface pipelines |
-| **26** | [`26-rust-first-audio-dsp-resampling-aec-ns-agc-architecture.md`](file:///home/irshad/Projects/siar/Spec 26-rust-first-audio-dsp-resampling-aec-ns-agc-architecture.md) | `siar-media-audio` | Pure Rust audio DSP: AEC, NS, AGC, Opus codecs |
-| **27** | [`27-rust-driven-android-native-build-packaging-automation.md`](file:///home/irshad/Projects/siar/Spec 27-rust-driven-android-native-build-packaging-automation.md) | `xtask`, `apps/android` | Automated APK/AAB builds, jniLibs staging & signing |
-| **28** | [`28-production-security-e2ee-key-management-privacy-architecture.md`](file:///home/irshad/Projects/siar/Spec 28-production-security-e2ee-key-management-privacy-architecture.md) | `siar-crypto`, `-mls` | Double Ratchet, MLS group crypto & secure key storage |
-| **29** | [`29-realtime-calls-media-session-protocol-architecture.md`](file:///home/irshad/Projects/siar/Spec 29-realtime-calls-media-session-protocol-architecture.md) | `siar-calls` | Session handshake, SRTP/QUIC media streams & jitter buffer |
-| **30** | [`30-presence-availability-typing-read-receipts-ephemeral-state-architecture.md`](file:///home/irshad/Projects/siar/Spec 30-presence-availability-typing-read-receipts-ephemeral-state-architecture.md) | `siar-messaging` | Ephemeral state engine, typing indicators & receipts |
-| **31** | [`31-notifications-push-background-delivery-lifecycle-architecture.md`](file:///home/irshad/Projects/siar/Spec 31-notifications-push-background-delivery-lifecycle-architecture.md) | `siar-connectivity` | UnifiedPush, FCM, APNs & background execution |
-| **32** | [`32-search-indexing-local-knowledge-privacy-architecture.md`](file:///home/irshad/Projects/siar/Spec 32-search-indexing-local-knowledge-privacy-architecture.md) | `siar-storage` | Privacy-preserving local full-text search (Tantivy/FTS) |
-| **33** | [`33-backup-restore-export-import-archival-portability-architecture.md`](file:///home/irshad/Projects/siar/Spec 33-backup-restore-export-import-archival-portability-architecture.md) | `siar-storage` | Encrypted archival backup, passphrase KDF & streaming import |
+| **01** | `01-protocol-extension-system-architecture.md` | `siar-protocol-ext` | Protocol negotiation, extension descriptors & versioning |
+| **02** | `02-multi-device-identity-architecture.md` | `siar-identity-multidevice` | Account root authority, device certs & revocation |
+| **03** | `03-transport-routing-policy-engine-architecture.md` | `siar-routing-policy` | Dynamic link scoring, path selection & failover |
+| **04** | `04-offline-event-log-architecture.md` | `siar-storage`, `siar-messaging` | Transactional outbox, event ordering & delivery states |
+| **05** | `05-robust-file-blob-subsystem-architecture.md` | `siar-storage` | BLAKE3 chunking, resumable transfers & deduplication |
+| **06** | `06-dtn-store-carry-forward-architecture.md` | `siar-dtn-bundle` | Delay-tolerant routing, epidemic anti-entropy & quotas |
+| **07** | `07-capability-negotiation-architecture.md` | `siar-capability` | Runtime capability exchange & transport handoffs |
+| **08** | `08-resource-limits-backpressure-architecture.md` | `siar-resource-limits` | Token-bucket rate limiting, backpressure & DoS defense |
+| **09** | `09-crash-recovery-architecture.md` | `siar-crash-recovery`, `apps/desktop` | WAL recovery, panic hooks & corrupted state isolation |
+| **10** | `10-fuzzing-protocol-test-suite-architecture.md` | `fuzz/`, `tests/` | Protocol fuzzers, property tests & network simulator |
+| **11** | `11-relay-self-hosted-infrastructure-architecture.md` | `apps/emergency-node` | Self-hosted Iroh relays & encrypted mailbox servers |
+| **12** | `12-multipath-networking-architecture.md` | `siar-connectivity` | Concurrent link scheduling, link bonding & migration |
+| **13** | `13-battery-aware-scheduling-architecture.md` | `siar-power` | Power budgets, scan duty cycling & thermal throttling |
+| **14** | `14-proximity-abstraction-architecture.md` | `siar-transport-*` | Bluetooth Classic, BLE GATT, Wi-Fi Direct & Aware |
+| **15** | `15-qr-nfc-bootstrap-pairing-architecture.md` | `siar-identity-multidevice` | Out-of-band QR/NFC device linking & SAS verification |
+| **16** | `16-daemon-headless-runtime-architecture.md` | `apps/daemon`, `apps/emergency-node` | Headless service runtime, systemd integration & IPC |
+| **17** | `17-emergency-priority-classes-architecture.md` | `siar-emergency` | P0–P4 priority queues, emergency preemption & SOS |
+| **18** | `18-network-diagnostics-path-visualization-architecture.md` | `siar-ui-state` | RTT metrics, path trace graph exporter & diagnostics |
+| **19** | `19-c-abi-ffi-architecture.md` | `crates/siar-ffi` | Stable C ABI, memory ownership & UniFFI bridge |
+| **20** | `20-embedded-linux-node-architecture.md` | `apps/emergency-node` | OpenWrt/Raspberry Pi embedded appliance builds |
+| **21** | `21-third-party-protocol-extensions-architecture.md` | `siar-protocol-ext` | Manifest signing, dynamic extensibility & sandboxing |
+| **22** | `22-wasm-compatible-components-architecture.md` | `crates/siar-wasm` | WebAssembly compilation targets & browser runtime |
+| **23** | `23-external-interoperability-suite-architecture.md` | `tests/conformance` | Matrix/Bifrost/RFC bridge conformance testing suite |
+| **24** | `24-plugin-module-ecosystem-architecture.md` | `siar-plugin` | Wasmtime plugin host, permission grants & isolation |
+| **25** | `25-android-direct-hardware-surface-zero-copy-media-architecture.md` | `siar-media-android` | Android MediaCodec zero-copy Surface pipelines |
+| **26** | `26-rust-first-audio-dsp-resampling-aec-ns-agc-architecture.md` | `siar-media-audio` | Pure Rust audio DSP: AEC, NS, AGC, Opus codecs |
+| **27** | `27-rust-driven-android-native-build-packaging-automation.md` | `xtask`, `apps/android` | Automated APK/AAB builds, jniLibs staging & signing |
+| **28** | `28-production-security-e2ee-key-management-privacy-architecture.md` | `siar-crypto`, `-mls` | Double Ratchet, MLS group crypto & secure key storage |
+| **29** | `29-realtime-calls-media-session-protocol-architecture.md` | `siar-calls` | Session handshake, SRTP/QUIC media streams & jitter buffer |
+| **30** | `30-presence-availability-typing-read-receipts-ephemeral-state-architecture.md` | `siar-messaging` | Ephemeral state engine, typing indicators & receipts |
+| **31** | `31-notifications-push-background-delivery-lifecycle-architecture.md` | `siar-connectivity` | UnifiedPush, FCM, APNs & background execution |
+| **32** | `32-search-indexing-local-knowledge-privacy-architecture.md` | `siar-storage` | Privacy-preserving local full-text search (Tantivy/FTS) |
+| **33** | `33-backup-restore-export-import-archival-portability-architecture.md` | `siar-backup` | Encrypted archival backup, passphrase KDF & streaming import |
 
 ---
 
@@ -90,17 +90,17 @@ SIAR compiles into four distinct application packages sharing the same underlyin
 ### 1. `apps/desktop` (Linux, Windows, macOS)
 - **UI Framework:** Dioxus Desktop with system WebView integration.
 - **Responsibilities:** Multi-window support, system tray integration, global keyboard shortcuts, local desktop notifications, file drag-and-drop.
-- **Packaging:** AppImage/deb/rpm (Linux), EXE/MSI (Windows), DMG/App (macOS) (see [`video-codec.md`](file:///home/irshad/Projects/siar/video-codec.md)).
+- **Packaging:** AppImage/deb/rpm (Linux), EXE/MSI (Windows), DMG/App (macOS) (see [`video-codec.md`](/docs/articles/video-codec.md)).
 
 ### 2. `apps/android` (Android Mobile)
 - **UI Framework:** Dioxus Mobile + Kotlin Platform Adapter layer.
-- **Responsibilities:** Android lifecycle management, foreground services for calling/transfers, MediaCodec zero-copy surfaces, Bluetooth/Wi-Fi permission bridges (see [`mobile-driven-ui-ux-architecture.md`](file:///home/irshad/Projects/siar/mobile-driven-ui-ux-architecture.md) and `Spec 25`).
+- **Responsibilities:** Android lifecycle management, foreground services for calling/transfers, MediaCodec zero-copy surfaces, Bluetooth/Wi-Fi permission bridges (see [`mobile-driven-ui-ux-architecture.md`](/docs/articles/mobile-driven-ui-ux-architecture.md) and `Spec 25`).
 
 ### 3. `apps/cli` (Command Line & Testing Client)
 - **Responsibilities:** Headless messaging, scriptable test harness, automated peer-to-peer benchmarking, headless CI validation.
 
 ### 4. `apps/emergency-node` (Embedded & Field Relay Daemon)
-- **Responsibilities:** Autonomous background daemon for headless solar/battery field nodes, DTN store-carry-forward repository, community bulletin board gateway (see [`off-grid.md`](file:///home/irshad/Projects/siar/off-grid.md) and `Spec 20`).
+- **Responsibilities:** Autonomous background daemon for headless solar/battery field nodes, DTN store-carry-forward repository, community bulletin board gateway (see [`off-grid.md`](/docs/articles/off-grid.md) and `Spec 20`).
 
 ---
 
