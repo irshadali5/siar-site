@@ -1,6 +1,6 @@
 # Universal & Desktop Dioxus UI/GUI Architecture
 
-> **Scope Note:** Backend networking, E2EE cryptography, SQL storage engines, audio DSP, video call protocols, and headless daemon runtimes are specified in the SIAR architecture specifications (Parts 01–33). Mobile-specific Android/iOS UX and Kotlin bridges are specified in [`mobile-driven-ui-ux-architecture.md`](file:///home/irshad/Projects/siar/mobile-driven-ui-ux-architecture.md). This document defines the **universal UI design system, desktop application shell, presentation architecture, viewmodels, and Dioxus component hierarchy**.
+> **Scope Note:** Backend networking, E2EE cryptography, SQL storage engines, audio DSP, video call protocols, and headless daemon runtimes are specified in the SIAR architecture specifications (Parts 01–33). Mobile-specific Android/iOS UX and Kotlin bridges are specified in [`mobile-driven-ui-ux-architecture.md`](/docs/articles/mobile-driven-ui-ux-architecture.md). This document defines the **universal UI design system, desktop application shell, presentation architecture, viewmodels, and Dioxus component hierarchy**.
 
 ---
 
