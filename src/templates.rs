@@ -89,7 +89,6 @@ pub struct SimulatorTemplate {
 pub struct DocsHubTemplate {
     pub page_title: &'static str,
     pub page_description: &'static str,
-    pub sys_arch_count: usize,
     pub wiki_count: usize,
     pub articles_count: usize,
     pub total_count: usize,
