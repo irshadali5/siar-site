@@ -1,6 +1,6 @@
 # 01 — System Overview & Architecture
 
-> **Source Workspace:** `/home/irshad/Projects/siar` (`Cargo.toml`, `crates/`, `apps/`, `ROADMAP.md`)  
+> **Source Workspace:** [`github.com/irshadlab/siar`](https://github.com/irshadlab/siar) (`Cargo.toml`, `crates/`, `apps/`, `ROADMAP.md`)  
 > **Companion Docs:** [`SIAR_SYSTEM_ARCHITECTURE_DESIGN_RATIONALE.md`](../SIAR_SYSTEM_ARCHITECTURE_DESIGN_RATIONALE.md), [`SIAR_SYSTEM_CAPABILITIES_AND_COMPARISON.md`](../SIAR_SYSTEM_CAPABILITIES_AND_COMPARISON.md)  
 > **Key Crates:** `siar-domain`, `siar-protocol`, `siar-protocol-ext`, `siar-capability`, `siar-routing-policy`, `siar-runtime`, `siar-storage`  
 > **Status:** Developer Preview (`rustc 1.91`, `edition = "2021"`, dual-licensed `MIT OR Apache-2.0`). Avoid life-critical operational deployments until formal independent security audits are complete.
@@ -78,7 +78,7 @@ Traditional messengers (WhatsApp, Signal, Telegram) assume always-on infrastruct
 
 ## 3. Current Implementation Status (`ROADMAP.md`)
 
-The `~/Projects/siar` codebase tracks implementation across core crates, security, runtime, UI, and media:
+The SIAR workspace tracks implementation across core crates, security, runtime, UI, and media:
 
 | Area | Crates / Apps | Current Status |
 | :--- | :--- | :--- |
