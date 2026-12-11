@@ -38,7 +38,25 @@ fn main() {
         }
     }
 
-    items.sort_by(|a, b| a.collection.cmp(&b.collection).then_with(|| natural_cmp(&a.filename, &b.filename)));
+    fn doc_rank(filename: &str) -> u8 {
+        if filename.eq_ignore_ascii_case("Home.md")
+            || filename.eq_ignore_ascii_case("plan.md")
+            || filename.eq_ignore_ascii_case("README.md")
+        {
+            0
+        } else if filename.eq_ignore_ascii_case("SUMMARY.md") || filename.starts_with('_') {
+            2
+        } else {
+            1
+        }
+    }
+
+    items.sort_by(|a, b| {
+        a.collection
+            .cmp(&b.collection)
+            .then_with(|| doc_rank(&a.filename).cmp(&doc_rank(&b.filename)))
+            .then_with(|| natural_cmp(&a.filename, &b.filename))
+    });
 
     let out_dir = env::var("OUT_DIR").expect("OUT_DIR not set");
     let dest = Path::new(&out_dir).join("doc_index.rs");
