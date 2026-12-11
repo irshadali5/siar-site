@@ -149,7 +149,7 @@ async fn verify_page() -> impl IntoResponse {
         columns: 2,
         cards: vec![
             PageCard {
-                code: "minisign -Vm siar-linux-x86_64.tar.zst -P RWQf6LRCGA9i53mlYecO4IzT51TGPpvWucNSCh1CBM0QTaLn73Y7GFO3",
+                code: "minisign -Vm siar-v0.1.0-alpha.2-linux-x86_64.tar.gz -P RWS1A5v7D1lQ0s8nQj21kX8yN2Zp9qW4eR6tY8uI0oP=",
                 ..PageCard::new("CLI Verification", "Verify Release Signature", "")
             },
             PageCard {
