@@ -46,11 +46,15 @@
 * **[[21-Testing-Fuzzing-and-Network-Diagnostics]]**
 * **[[22-Getting-Started-and-Developer-Guide]]**
 * **[[23-Off-Grid-Survival-and-Field-Operations-Guide]]**
+
+---
+
+### Part VI: Evaluation & Benchmarks
 * **[[24-System-Comparison-and-Benchmarking]]**
 
 ---
 
 ### External References
-* [GitHub Repository](https://github.com/irshadali5/siar)
-* [System Architecture Specs](https://github.com/irshadali5/siar/tree/main/sys-arch)
-* [Implementation Status](https://github.com/irshadali5/siar/blob/main/SYSTEM_ARCHITECTURE_IMPLEMENTATION_STATUS.md)
+* [GitHub Repository](https://github.com/irshadlab/siar)
+* [Master Design Rationale](https://github.com/irshadlab/siar/blob/main/SIAR_SYSTEM_ARCHITECTURE_DESIGN_RATIONALE.md)
+* [System Capabilities & Comparison](https://github.com/irshadlab/siar/blob/main/SIAR_SYSTEM_CAPABILITIES_AND_COMPARISON.md)
