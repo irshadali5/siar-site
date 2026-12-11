@@ -3,40 +3,47 @@
 {% block content %}
 <div class="container">
   <div class="docs-shell">
-    <aside class="docs-sidebar" aria-label="Documentation Navigation">
-      <div class="docs-sidebar-header">
-        <span class="docs-sidebar-title">{{ collection_label }}</span>
-        <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--siar-text-muted);">{{ sidebar_docs.len() }} files</span>
+    <aside id="docsSidebar" class="docs-sidebar" aria-label="Documentation Navigation">
+      <button id="docsSidebarToggle" class="docs-sidebar-toggle" type="button" aria-expanded="false" aria-controls="docsSidebarBody">
+        <span>{{ collection_label }} ({{ sidebar_docs.len() }})</span>
+        <span class="chevron" aria-hidden="true">▾</span>
+      </button>
+
+      <div id="docsSidebarBody" class="docs-sidebar-body">
+        <div class="docs-sidebar-header">
+          <span class="docs-sidebar-title">{{ collection_label }}</span>
+          <span class="mono-meta">{{ sidebar_docs.len() }} files</span>
+        </div>
+
+        <div class="docs-collection-tabs">
+          <a href="/docs/wiki" class="btn btn-sm {% if active_collection == "wiki" %}btn-primary{% else %}btn-secondary{% endif %}">Wiki</a>
+          <a href="/docs/articles" class="btn btn-sm {% if active_collection == "articles" %}btn-primary{% else %}btn-secondary{% endif %}">Articles</a>
+        </div>
+
+        <input
+          type="search"
+          class="docs-filter-input"
+          placeholder="Filter sidebar..."
+          oninput="var q=this.value.toLowerCase(); document.querySelectorAll('#docs-sidebar-list li').forEach(function(li){ li.style.display = li.textContent.toLowerCase().includes(q) ? '' : 'none'; });"
+        >
+
+        <ul id="docs-sidebar-list" class="docs-nav-list">
+          {% for item in sidebar_docs %}
+          <li>
+            <a href="{{ item.url_path }}"
+               hx-get="{{ item.url_path }}"
+               hx-target="#doc-article-container"
+               hx-select="unset"
+               hx-swap="innerHTML show:window:top"
+               hx-push-url="true"
+               class="docs-nav-link {% if item.rel_path == doc.rel_path %}active{% endif %}"
+               onclick="document.querySelectorAll('#docs-sidebar-list .docs-nav-link').forEach(function(a){a.classList.remove('active')}); this.classList.add('active'); var sb=document.getElementById('docsSidebar'); if(sb) sb.classList.remove('open');">
+              {{ item.title }}
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
       </div>
-
-      <div style="display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap;">
-        <a href="/docs/wiki" class="btn btn-sm {% if active_collection == "wiki" %}btn-primary{% else %}btn-secondary{% endif %}" style="padding: 4px 8px; font-size: 0.75rem;">Wiki</a>
-        <a href="/docs/articles" class="btn btn-sm {% if active_collection == "articles" %}btn-primary{% else %}btn-secondary{% endif %}" style="padding: 4px 8px; font-size: 0.75rem;">Articles</a>
-      </div>
-
-      <input
-        type="search"
-        class="docs-filter-input"
-        placeholder="Filter sidebar..."
-        oninput="var q=this.value.toLowerCase(); document.querySelectorAll('#docs-sidebar-list li').forEach(function(li){ li.style.display = li.textContent.toLowerCase().includes(q) ? '' : 'none'; });"
-      >
-
-      <ul id="docs-sidebar-list" class="docs-nav-list">
-        {% for item in sidebar_docs %}
-        <li>
-          <a href="{{ item.url_path }}"
-             hx-get="{{ item.url_path }}"
-             hx-target="#doc-article-container"
-             hx-select="unset"
-             hx-swap="innerHTML show:window:top"
-             hx-push-url="true"
-             class="docs-nav-link {% if item.rel_path == doc.rel_path %}active{% endif %}"
-             onclick="document.querySelectorAll('#docs-sidebar-list .docs-nav-link').forEach(function(a){a.classList.remove('active')}); this.classList.add('active');">
-            {{ item.title }}
-          </a>
-        </li>
-        {% endfor %}
-      </ul>
     </aside>
 
     <div id="doc-article-container">
