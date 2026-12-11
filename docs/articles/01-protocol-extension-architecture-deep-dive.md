@@ -920,7 +920,7 @@ In **Part 2 of this series**, we will dive into **Spec 02: Multi-Device Identity
 
 - 🌐 **[Official SIAR Website](https://irshadali5.github.io/siar-site/)** — Architecture portals, downloads, and interactive labs.
 - 📚 **[SIAR Technical Wiki (26 Chapters)](file:///home/irshad/Projects/siar/wiki/Home.md)** — Comprehensive deep-dive into the entire system stack.
-- 📑 **[System Architecture Specifications (sys-arch)](file:///home/irshad/Projects/siar/sys-arch/)** — All 33 core specifications and 27 UI/UX architecture documents.
+- 📑 **SIAR Architecture Specifications** — All 33 core specifications and 27 UI/UX architecture documents.
 - 📦 **[crates/siar-protocol-ext](file:///home/irshad/Projects/siar/crates/siar-protocol-ext)** — Pure-Rust reference implementation of Spec 01.
 
 *Have thoughts, critiques, or war stories from your own distributed systems? Drop a comment below or join the discussion on our developer hub!*
