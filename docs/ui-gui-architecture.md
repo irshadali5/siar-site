@@ -1,6 +1,6 @@
 # Universal & Desktop Dioxus UI/GUI Architecture
 
-> **Scope Note:** Backend networking, E2EE cryptography, SQL storage engines, audio DSP, video call protocols, and headless daemon runtimes are specified in [`sys-arch/`](file:///home/irshad/Projects/siar/sys-arch) (Parts 01–33). Mobile-specific Android/iOS UX and Kotlin bridges are specified in [`mobile-driven-ui-ux-architecture.md`](file:///home/irshad/Projects/siar/mobile-driven-ui-ux-architecture.md). This document defines the **universal UI design system, desktop application shell, presentation architecture, viewmodels, and Dioxus component hierarchy**.
+> **Scope Note:** Backend networking, E2EE cryptography, SQL storage engines, audio DSP, video call protocols, and headless daemon runtimes are specified in the SIAR architecture specifications (Parts 01–33). Mobile-specific Android/iOS UX and Kotlin bridges are specified in [`mobile-driven-ui-ux-architecture.md`](file:///home/irshad/Projects/siar/mobile-driven-ui-ux-architecture.md). This document defines the **universal UI design system, desktop application shell, presentation architecture, viewmodels, and Dioxus component hierarchy**.
 
 ---
 
@@ -27,7 +27,7 @@ The Dioxus UI is strictly a presentation and interaction layer. It never owns th
                    │                                   │
                    ▼                                   │
 ┌────────────────────────────────────────────────────────────────────────┐
-│                    SIAR Core Engine (sys-arch/01-33)                   │
+│                    SIAR Core Engine (Spec 01-33)                   │
 │   (Identity, Storage, Routing, Transports, Blobs, Crypto, Calls)       │
 └────────────────────────────────────────────────────────────────────────┘
 ```
@@ -66,11 +66,11 @@ Desktop clients (Linux, Windows, macOS) provide a responsive 3-pane layout desig
 ```
 
 ### Desktop Window & Tray Architecture
-1. **Multi-Window Support:** Separate windows for detached active video calls, network diagnostic path visualizers (see [`sys-arch/18`](file:///home/irshad/Projects/siar/sys-arch/18-network-diagnostics-path-visualization-architecture.md)), and detached attachment previews.
+1. **Multi-Window Support:** Separate windows for detached active video calls, network diagnostic path visualizers (see `Spec 18`), and detached attachment previews.
 2. **System Tray Integration:** Minimize-to-tray capability with unread badge counter and instant background wake on incoming audio/video calls.
 3. **Global Keyboard Navigation:**
    - `Ctrl+K` / `Cmd+K`: Global omnibox search (conversations, contacts, emergency alerts).
-   - `Ctrl+F` / `Cmd+F`: In-conversation timeline search (see [`sys-arch/32`](file:///home/irshad/Projects/siar/sys-arch/32-search-indexing-local-knowledge-privacy-architecture.md)).
+   - `Ctrl+F` / `Cmd+F`: In-conversation timeline search (see `Spec 32`).
    - `Ctrl+1` through `Ctrl+5`: Instant navigation rail switching.
    - `Escape`: Dismiss modals, bottom sheets, or close active search bar.
 
@@ -136,7 +136,7 @@ pub enum UiEvent {
 
 To guarantee smooth 60fps / 120fps scrolling on desktop and low-end hardware, the message timeline implements virtual windowing:
 - **Windowed Rendering:** Only elements within the visible viewport plus an overscan buffer (20 items above/below) are mounted into the Dioxus DOM.
-- **Scroll Anchor Preservation:** When history is fetched asynchronously (loading older chunks from [`sys-arch/04`](file:///home/irshad/Projects/siar/sys-arch/04-offline-event-log-architecture.md)), the scroll position is pinned to the current visible item to prevent jumping.
+- **Scroll Anchor Preservation:** When history is fetched asynchronously (loading older chunks from `Spec 04`), the scroll position is pinned to the current visible item to prevent jumping.
 
 ### Message Delivery State Badges
 
@@ -150,14 +150,14 @@ To guarantee smooth 60fps / 120fps scrolling on desktop and low-end hardware, th
 ┌───────────────────────────────────────────────┐
 │ Mesh-Carried Delay-Tolerant Message           │
 │ "Water supply available at North Ridge."14:25 │
-│                              ⇄ Carried (2 hop)│ (In DTN Transit, sys-arch/06)
+│                              ⇄ Carried (2 hop)│ (In DTN Transit, Spec 06)
 └───────────────────────────────────────────────┘
 
 ┌───────────────────────────────────────────────┐
 │ High-Priority Emergency Broadcast             │
 │ [ 🚨 SOS: MEDICAL ASSISTANCE NEEDED ]   14:28 │
 │ Sector 7 | Battery: 15%                       │
-│                           ⚡ Preempted (P0)   │ (Emergency Preemption, sys-arch/17)
+│                           ⚡ Preempted (P0)   │ (Emergency Preemption, Spec 17)
 └───────────────────────────────────────────────┘
 ```
 
