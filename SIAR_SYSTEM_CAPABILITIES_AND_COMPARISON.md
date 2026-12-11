@@ -306,7 +306,7 @@ SIAR Complete Unified Multi-Transport Architecture:
 #### Core Architectural Innovations of SIAR
 
 #### 1. Dynamic Multi-Transport Agility & Capability Negotiation
-* Implemented in [`siar-transport`](file:///home/irshad/Projects/siar/crates/siar-transport), [`siar-routing-policy`](file:///home/irshad/Projects/siar/crates/siar-routing-policy), and [`siar-protocol-ext`](file:///home/irshad/Projects/siar/crates/siar-protocol-ext).
+* Implemented in [`siar-transport`](https://github.com/irshadlab/siar/tree/main/crates/siar-transport), [`siar-routing-policy`](https://github.com/irshadlab/siar/tree/main/crates/siar-routing-policy), and [`siar-protocol-ext`](https://github.com/irshadlab/siar/tree/main/crates/siar-protocol-ext).
 * When two nodes encounter each other over any transport, they execute a capability negotiation handshake using 64-bit feature bitmasks (`CapabilityBitmask`):
   ```rust
   pub struct CapabilityBitmask(pub u64);
@@ -328,7 +328,7 @@ SIAR Complete Unified Multi-Transport Architecture:
 * **Sub-15ms Failover**: If a user walks out of Wi-Fi range during an active voice/video call, the stream transitions to cellular or BLE without terminating the cryptographic session or dropping audio packets.
 
 #### 3. Delay-Tolerant Networking (DTN) & Physical Data Mules
-* Implemented in [`siar-dtn-bundle`](file:///home/irshad/Projects/siar/crates/siar-dtn-bundle) and [`siar-dtn`](file:///home/irshad/Projects/siar/crates/siar-dtn).
+* Implemented in [`siar-dtn-bundle`](https://github.com/irshadlab/siar/tree/main/crates/siar-dtn-bundle) and [`siar-dtn-bundle-service`](https://github.com/irshadlab/siar/tree/main/crates/siar-dtn-bundle-service).
 * When two nodes are completely partitioned by an air gap or geographic distance with no active radio link and no Internet connection, SIAR switches to DTN store-carry-forward algorithms:
   * **Spray-and-Wait (Binary Spraying)**: Initializes bundles with $L$ copies (e.g., $L=8$), splitting copies in half with each encountered carrier node until $L=1$, bounding network congestion while minimizing delivery latency.
   * **PRoPHET Routing**: Uses historical contact probabilities to route bundles toward high-probability delivery nodes.
@@ -336,7 +336,7 @@ SIAR Complete Unified Multi-Transport Architecture:
 * **Cryptographic Custody Transfers**: Intermediate mules sign custody receipts; when the destination decrypts the bundle, it emits a `DeliveryTombstone` that gossips across the mesh to purge obsolete replicas from storage.
 
 #### 4. Sovereign Multi-Device Identity & IETF MLS Tree-KEM Cryptography
-* Implemented in [`siar-crypto`](file:///home/irshad/Projects/siar/crates/siar-crypto), [`siar-crypto-mls`](file:///home/irshad/Projects/siar/crates/siar-crypto-mls), and [`siar-identity-multidevice`](file:///home/irshad/Projects/siar/crates/siar-identity-multidevice).
+* Implemented in [`siar-crypto`](https://github.com/irshadlab/siar/tree/main/crates/siar-crypto), [`siar-crypto-mls`](https://github.com/irshadlab/siar/tree/main/crates/siar-crypto-mls), and [`siar-identity-multidevice`](https://github.com/irshadlab/siar/tree/main/crates/siar-identity-multidevice).
 * Identity is decoupled from phone numbers, SMS, and cloud directories. Built on a strict three-tier sovereign hierarchy:
   $$\text{Master Account Identity (Ed25519)} \longrightarrow \text{Device Identity (Ed25519)} \longrightarrow \text{Ephemeral Transport Key (X25519)}$$
 * **IETF MLS (RFC 9420) Tree-KEM**: Provides $O(\log N)$ asymptotic complexity for group state updates instead of linear $O(N)$ pairwise ratchets, allowing groups with tens of thousands of members to operate efficiently even over constrained radio links.
@@ -366,17 +366,17 @@ Hierarchical Cryptographic Key Architecture:
 ```
 
 #### 5. Content-Addressed Swarm Blob Engine
-* Implemented in [`siar-blob-manifest`](file:///home/irshad/Projects/siar/crates/siar-blob-manifest) and [`siar-storage`](file:///home/irshad/Projects/siar/crates/siar-storage).
+* Implemented in [`siar-blob-manifest`](https://github.com/irshadlab/siar/tree/main/crates/siar-blob-manifest) and [`siar-storage`](https://github.com/irshadlab/siar/tree/main/crates/siar-storage).
 * Files and large media are divided into content-addressed BLAKE3 Merkle DAG chunks.
 * **Peer-Assisted Swarm Distribution**: When an emergency map, video, or document is shared within a local group, one node fetches it; other local nodes swarm-download chunks directly over Wi-Fi Direct or LAN at **150–450 MB/s** without consuming external Internet data.
 
 #### 6. Zero-Copy Real-Time Media Engine
-* Implemented in [`siar-calls`](file:///home/irshad/Projects/siar/crates/siar-calls), [`siar-media-android`](file:///home/irshad/Projects/siar/crates/siar-media-android), [`siar-media-audio`](file:///home/irshad/Projects/siar/crates/siar-media-audio), and [`siar-media-av1`](file:///home/irshad/Projects/siar/crates/siar-media-av1).
+* Implemented in [`siar-calls`](https://github.com/irshadlab/siar/tree/main/crates/siar-calls), [`siar-media-android`](https://github.com/irshadlab/siar/tree/main/crates/siar-media-android), [`siar-media-audio`](https://github.com/irshadlab/siar/tree/main/crates/siar-media-audio), and [`siar-media-av1`](https://github.com/irshad/Projects/siar/crates/siar-media-av1).
 * **Android Direct Hardware Surfaces**: Camera frames stream directly from `SurfaceTexture` / `HardwareBuffer` into native hardware video encoders (AV1/H.265 MediaCodec) and render directly to display surfaces, achieving **0 CPU buffer copies** and **0 JNI array allocations**.
 * **Pure-Rust Lock-Free Audio DSP**: Handles acoustic resampling, sample-rate drift compensation, DC-offset removal, and jitter buffering at **sub-10ms frame latencies**.
 
 #### 7. Life-Safety 5-Tier Preemptive Priority QoS Engine
-* Implemented in [`siar-emergency`](file:///home/irshad/Projects/siar/crates/siar-emergency).
+* Implemented in [`siar-emergency`](https://github.com/irshadlab/siar/tree/main/crates/siar-emergency).
 * High-tier SOS packets preempt all lower-tier chat, sync, and file chunk transmissions across all radios.
 * **Ultra-Low Bitrate SOS Beacons**: Formatted to transmit structured triage telemetry (GPS coordinates, battery levels, vital indicators, casualty severity) over acoustic audio chirps or BLE advertisement frames at bandwidths down to **$\le 1$ byte/second**.
 
@@ -489,7 +489,7 @@ Video Pipeline CPU Overhead & Frame Copy Overhead (1080p @ 60 FPS):
   * Every camera frame is copied multiple times:
     $$\text{Camera Surface} \longrightarrow \text{Android YUV Buffer} \longrightarrow \text{Java Byte Array} \longrightarrow \text{JNI C++ Boundary} \longrightarrow \text{Encoder Buffer} \longrightarrow \text{Network Packet}$$
   * Causes high CPU utilization, memory bandwidth saturation, thermal throttling, and battery drain during extended HD/4K video calls.
-* **SIAR Zero-Copy Media Pipeline ([`siar-media-android`](file:///home/irshad/Projects/siar/crates/siar-media-android), [`siar-media-audio`](file:///home/irshad/Projects/siar/crates/siar-media-audio), [`siar-media-av1`](file:///home/irshad/Projects/siar/crates/siar-media-av1))**:
+* **SIAR Zero-Copy Media Pipeline ([`siar-media-android`](https://github.com/irshadlab/siar/tree/main/crates/siar-media-android), [`siar-media-audio`](https://github.com/irshadlab/siar/tree/main/crates/siar-media-audio), [`siar-media-av1`](https://github.com/irshadlab/siar/tree/main/crates/siar-media-av1))**:
   * Video frames stream directly from hardware camera surfaces (`SurfaceTexture` / `HardwareBuffer`) into native hardware MediaCodec encoders (AV1/H.265/H.264) without ever touching CPU user-space memory or crossing JNI byte arrays.
   * Decoded video renders directly into native display surfaces (**0 CPU Buffer Copies, 0 JNI Array Allocations**).
   * Pure-Rust audio DSP engine processes resampling, jitter buffering, and acoustic drift compensation with **< 10ms frame latency**.
@@ -533,7 +533,7 @@ Desktop Client Idle RAM Footprint:
   * Compiled directly to bare-metal native machine code with zero garbage collection pauses.
   * Base memory footprint of **14 MB – 28 MB RAM** on mobile and **18 MB – 35 MB RAM** on desktop.
   * Strict memory ring buffers and token-bucket backpressure engines prevent memory exhaustion attacks.
-  * **Battery-Aware Scheduling ([`siar-routing-policy`](file:///home/irshad/Projects/siar/crates/siar-routing-policy))**: Batches radio wakeups and network discovery windows to align with OS sleep cycles, avoiding battery depletion.
+  * **Battery-Aware Scheduling ([`siar-routing-policy`](https://github.com/irshadlab/siar/tree/main/crates/siar-routing-policy))**: Batches radio wakeups and network discovery windows to align with OS sleep cycles, avoiding battery depletion.
 
 ---
 
@@ -631,7 +631,7 @@ SIAR is engineered as a **universal communication engine** deployable across the
         └──────────────────┘       └──────────────────┘  └──────────────────┘  └──────────────────┘       └──────────────────┘
 ```
 
-1. **Embedded Linux, OpenWrt Routers & Solar-Powered Mesh Repeaters ([`apps/emergency-node`](file:///home/irshad/Projects/siar/wiki/19-Headless-Daemons-and-Embedded-Nodes.md))**:
+1. **Embedded Linux, OpenWrt Routers & Solar-Powered Mesh Repeaters ([`apps/emergency-node`](/docs/wiki/19-Headless-Daemons-and-Embedded-Nodes.md))**:
    * Compiles to lightweight native static binaries (< 15 MB binary size) deployable on low-cost hardware (Raspberry Pi, MIPS/ARM OpenWrt routers, vehicle nodes).
    * Operates autonomously as an unattended store-carry-forward DTN relay and emergency mesh bridge consuming < 20 MB of RAM.
 2. **Headless Daemons & Enterprise IPC Architecture**:
