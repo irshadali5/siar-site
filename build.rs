@@ -14,7 +14,6 @@ struct DocItem {
 }
 
 fn main() {
-    println!("cargo:rerun-if-changed=sys-arch");
     println!("cargo:rerun-if-changed=wiki");
     println!("cargo:rerun-if-changed=docs");
     println!("cargo:rerun-if-changed=SIAR_SYSTEM_ARCHITECTURE_DESIGN_RATIONALE.md");
@@ -23,7 +22,6 @@ fn main() {
 
     let mut items = Vec::new();
 
-    collect_dir(Path::new("sys-arch"), "sys-arch", "/docs/sys-arch", &mut items, false);
     collect_dir(Path::new("wiki"), "wiki", "/docs/wiki", &mut items, false);
     collect_dir(Path::new("docs"), "docs", "/docs/articles", &mut items, true);
 
