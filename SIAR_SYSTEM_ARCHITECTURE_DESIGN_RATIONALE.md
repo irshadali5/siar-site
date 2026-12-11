@@ -9,7 +9,7 @@
 ## Table of Contents
 
 - [PART 1: The Architectural Discourse \& Comprehensive Synthesis](#part-1-the-architectural-discourse--comprehensive-synthesis)
-  - [1.1 The Anatomy of the SIAR architecture specifications: The 3 Tiers](#11-the-anatomy-of-architecture-the-3-tiers)
+  - [1.1 The Anatomy of the SIAR architecture specifications: The 3 Tiers](#11-the-anatomy-of-the-siar-architecture-specifications-the-3-tiers)
   - [1.2 What Specs 34–150 Mean \& Why They Span 116 Files](#12-what-specs-34150-mean--why-they-span-116-files)
   - [1.3 The 8 Layers of the Anonymous Network (Parts 34–150)](#13-the-8-layers-of-the-anonymous-network-parts-34150)
   - [1.4 The Server Database Architecture: PostgreSQL vs. Pure-Rust Sovereign Stack](#14-the-server-database-architecture-postgresql-vs-pure-rust-sovereign-stack)
@@ -43,7 +43,7 @@
 
 ## 1.1 The Anatomy of the SIAR architecture specifications: The 3 Tiers
 
-The the SIAR architecture specifications directory contains **176 specification documents** totaling **514,448 lines** and **875,254 words**. It is structured into three distinct tiers:
+The SIAR architecture specifications directory contains **176 specification documents** totaling **514,448 lines** and **875,254 words**. It is structured into three distinct tiers:
 
 ```text
 architecture specs (176 Specifications · 514k+ lines)
