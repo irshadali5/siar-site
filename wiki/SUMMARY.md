@@ -2,24 +2,24 @@
 
 [Home](Home.md)
 
-# Part I: Identity & Cryptography
+# Part I: Core Architecture, Identity & Cryptography
 - [01 — System Overview & Architecture](01-System-Overview-and-Architecture.md)
 - [02 — Multi-Device Identity & Trust](02-Multi-Device-Identity-and-Trust.md)
 - [03 — Cryptographic Engine & Key Management](03-Cryptographic-Engine-and-Key-Management.md)
 
-# Part II: Mesh Networking & DTN
+# Part II: Mesh Networking, DTN & Proximity
 - [04 — Autonomous Routing & Policy Engine](04-Autonomous-Routing-and-Policy-Engine.md)
 - [05 — Proximity & Hardware Transports](05-Proximity-and-Hardware-Transports.md)
 - [06 — Delay-Tolerant Networking & Bundle Forwarding](06-Delay-Tolerant-Networking-and-Bundle-Forwarding.md)
 - [07 — Battery-Aware Scheduling & Emergency Mesh](07-Battery-Aware-Scheduling-and-Emergency-Mesh.md)
 
-# Part III: Storage, Event Log & Realtime Media
+# Part III: Storage Engine, Event Log & Media Pipeline
 - [08 — Offline Event Log & Outbox Engine](08-Offline-Event-Log-and-Outbox-Engine.md)
 - [09 — Robust Blob Storage & Chunk Transfers](09-Robust-Blob-Storage-and-Chunk-Transfers.md)
 - [10 — Crash Recovery & Data Portability](10-Crash-Recovery-and-Data-Portability.md)
 - [11 — Realtime Audio & Video Calling Architecture](11-Realtime-Audio-Video-Calling-Architecture.md)
 
-# Part IV: UI/UX & Client Applications
+# Part IV: UI/UX State, Client Frontends & Mobile Runtimes
 - [12 — Cross-Platform Client Architecture](12-Cross-Platform-Client-Architecture.md)
 - [13 — Messaging Timeline, Composer & Inbox](13-Messaging-Timeline-Composer-and-Inbox.md)
 - [14 — Contacts, Groups & Security Center](14-Contacts-Groups-and-Security-Center.md)
@@ -36,4 +36,6 @@
 - [21 — Testing, Fuzzing & Network Diagnostics](21-Testing-Fuzzing-and-Network-Diagnostics.md)
 - [22 — Developer & Getting Started Guide](22-Getting-Started-and-Developer-Guide.md)
 - [23 — Off-Grid Survival & Field Operations Guide](23-Off-Grid-Survival-and-Field-Operations-Guide.md)
+
+# Part VI: Evaluation & Benchmarks
 - [24 — System Comparison & Benchmarking](24-System-Comparison-and-Benchmarking.md)
