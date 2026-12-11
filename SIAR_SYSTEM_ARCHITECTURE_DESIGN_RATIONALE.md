@@ -1,6 +1,6 @@
 # SIAR: System Architecture Master Rationale & Engineering Synthesis
 
-> **Authoritative Companion to [`sys-arch/`](sys-arch/)**  
+> **Authoritative Companion to the SIAR architecture specifications**  
 > **Complements:** [`spec-order.md`](spec-order.md), [`ROADMAP.md`](ROADMAP.md), [`README.md`](README.md), and [`SIAR_SYSTEM_CAPABILITIES_AND_COMPARISON.md`](SIAR_SYSTEM_CAPABILITIES_AND_COMPARISON.md).  
 > **Corpus Scope:** All 176 Architecture Specifications (Parts 01–33, UI-UX 01–27, and Parts 34–150; 514,448 lines, 875,254 words).
 
@@ -9,7 +9,7 @@
 ## Table of Contents
 
 - [PART 1: The Architectural Discourse \& Comprehensive Synthesis](#part-1-the-architectural-discourse--comprehensive-synthesis)
-  - [1.1 The Anatomy of `sys-arch/`: The 3 Tiers](#11-the-anatomy-of-sys-arch-the-3-tiers)
+  - [1.1 The Anatomy of the SIAR architecture specifications: The 3 Tiers](#11-the-anatomy-of-architecture-the-3-tiers)
   - [1.2 What Specs 34–150 Mean \& Why They Span 116 Files](#12-what-specs-34150-mean--why-they-span-116-files)
   - [1.3 The 8 Layers of the Anonymous Network (Parts 34–150)](#13-the-8-layers-of-the-anonymous-network-parts-34150)
   - [1.4 The Server Database Architecture: PostgreSQL vs. Pure-Rust Sovereign Stack](#14-the-server-database-architecture-postgresql-vs-pure-rust-sovereign-stack)
@@ -41,12 +41,12 @@
 
 # PART 1: The Architectural Discourse & Comprehensive Synthesis
 
-## 1.1 The Anatomy of `sys-arch/`: The 3 Tiers
+## 1.1 The Anatomy of the SIAR architecture specifications: The 3 Tiers
 
-The [`sys-arch/`](sys-arch/) directory contains **176 specification documents** totaling **514,448 lines** and **875,254 words**. It is structured into three distinct tiers:
+The the SIAR architecture specifications directory contains **176 specification documents** totaling **514,448 lines** and **875,254 words**. It is structured into three distinct tiers:
 
 ```text
-sys-arch/ (176 Specifications · 514k+ lines)
+architecture specs (176 Specifications · 514k+ lines)
 │
 ├── 1. Core Mesh & Local-First Engine (Parts 01 – 33)
 │      105,732 lines · 33 Specs
@@ -79,7 +79,7 @@ When traffic leaves local ad-hoc radios and traverses the public Internet, **enc
 
 A network-level passive observer (an ISP, autonomous system, or intelligence service) monitoring encrypted TLS/QUIC connections can reconstruct an entire organizational or social graph through **packet timing, packet size, and traffic volume analysis**.
 
-**Part 34 ([`sys-arch/34`](sys-arch/34-mixnet-loopix-sphinx-nym-high-anonymity-transport-architecture.md))** introduces the governing axiom of the upper architecture:
+**Part 34 (`Spec 34`)** introduces the governing axiom of the upper architecture:
 > *"SIAR must treat anonymity as an explicit routing and security property, not as a side effect of encryption or relaying."*
 
 ### Why It Takes Over 100 Files
@@ -127,10 +127,10 @@ Building a truly metadata-private network requires re-engineering every computin
 
 ## 1.4 The Server Database Architecture: PostgreSQL vs. Pure-Rust Sovereign Stack
 
-In [`sys-arch/74`](sys-arch/74-anonymous-network-database-persistent-state-transaction-boundaries-schema-evolution-storage-engine-architecture.md), SIAR establishes a **"No One-Database Dogma"** (§22). Persistence is decoupled across 4 storage classes: SQL, Key-Value, Object Storage, and Append-Only Log.
+In `Spec 74`, SIAR establishes a **"No One-Database Dogma"** (§22). Persistence is decoupled across 4 storage classes: SQL, Key-Value, Object Storage, and Append-Only Log.
 
 ### The Standard Reference Baseline (Cloud/Enterprise)
-* **Control-Plane Database: PostgreSQL** ([`sys-arch/74`](sys-arch/74-anonymous-network-database-persistent-state-transaction-boundaries-schema-evolution-storage-engine-architecture.md) §24, [`sys-arch/62`](sys-arch/62-anonymous-network-deployment-packaging-infrastructure-provisioning-bare-metal-vm-container-runtime-reproducible-operations-architecture.md) §314). Access via `SQLx` or `Diesel` behind a `Repository<T>` trait. Stores mixnet topology, node credentials, tenant configuration, and billing credits. **No plaintext user content is ever stored in the database.**
+* **Control-Plane Database: PostgreSQL** (`Spec 74` §24, `Spec 62` §314). Access via `SQLx` or `Diesel` behind a `Repository<T>` trait. Stores mixnet topology, node credentials, tenant configuration, and billing credits. **No plaintext user content is ever stored in the database.**
 * **Bulk Media: S3-Compatible Object Store** (MinIO, Ceph, AWS S3).
 * **Anti-Replay / Nonce Cache: Redis**.
 * **Event Bus: Apache Kafka / NATS JetStream**.
