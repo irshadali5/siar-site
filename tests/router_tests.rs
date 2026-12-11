@@ -31,9 +31,9 @@ async fn test_pages_and_healthz() {
 async fn test_markdown_doc_rendering_and_htmx_partial() {
     let mut app = siar_site::router::build_router();
 
-    // Full page render of sys-arch markdown
+    // Full page render of wiki markdown
     let req = Request::builder()
-        .uri("/docs/sys-arch/01-protocol-extension-system-architecture.md")
+        .uri("/docs/wiki/01-System-Overview-and-Architecture.md")
         .body(Body::empty())
         .unwrap();
     let resp = app.call(req).await.unwrap();
@@ -41,11 +41,11 @@ async fn test_markdown_doc_rendering_and_htmx_partial() {
     let body = axum::body::to_bytes(resp.into_body(), 1024 * 1024).await.unwrap();
     let html = String::from_utf8(body.to_vec()).unwrap();
     assert!(html.contains("<html"), "Full page should include HTML shell");
-    assert!(html.contains("/content/sys-arch/01-protocol-extension-system-architecture.md"));
+    assert!(html.contains("/content/wiki/01-System-Overview-and-Architecture.md"));
 
     // HTMX partial swap targeting #doc-article-container
     let req = Request::builder()
-        .uri("/docs/sys-arch/01-protocol-extension-system-architecture.md")
+        .uri("/docs/wiki/01-System-Overview-and-Architecture.md")
         .header("hx-request", "true")
         .header("hx-target", "doc-article-container")
         .body(Body::empty())
