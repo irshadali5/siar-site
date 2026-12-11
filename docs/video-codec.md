@@ -1,6 +1,6 @@
 # Multi-Platform Desktop & Web Release, Packaging, Code Signing & Distribution Architecture
 
-> **Scope Note:** Realtime video codecs, zero-copy Android MediaCodec surfaces, audio DSP, and call control protocols are specified in [`sys-arch/25`](file:///home/irshad/Projects/siar/sys-arch/25-android-direct-hardware-surface-zero-copy-media-architecture.md), [`sys-arch/26`](file:///home/irshad/Projects/siar/sys-arch/26-rust-first-audio-dsp-resampling-aec-ns-agc-architecture.md), and [`sys-arch/29`](file:///home/irshad/Projects/siar/sys-arch/29-realtime-calls-media-session-protocol-architecture.md). Android native build packaging automation is specified in [`sys-arch/27`](file:///home/irshad/Projects/siar/sys-arch/27-rust-driven-android-native-build-packaging-automation.md). This document defines the multi-platform desktop release packaging, code signing, notarization, automated updating, and distribution pipeline.
+> **Scope Note:** Realtime video codecs, zero-copy Android MediaCodec surfaces, audio DSP, and call control protocols are specified in `Spec 25`, `Spec 26`, and `Spec 29`. Android native build packaging automation is specified in `Spec 27`. This document defines the multi-platform desktop release packaging, code signing, notarization, automated updating, and distribution pipeline.
 
 ---
 
@@ -38,7 +38,7 @@ aarch64)  Debian)   RHEL)            Signed)                   & Notarized)
 | **Linux** | `x86_64`, `aarch64` | `.AppImage`, `.deb`, `.rpm` | GPG detached signature, SHA256SUMS |
 | **Windows** | `x86_64`, `aarch64` | `.exe` (Installer), `.msi` (Enterprise) | Microsoft Authenticode (EV Certificate / HSM) + RFC 3161 Timestamp |
 | **macOS** | `Apple Silicon (arm64)`, `Intel (x86_64)` | Universal `.dmg` / `.app` | Apple Developer ID Application + Hardened Runtime + `notarytool` Notarization |
-| **Android** | `arm64-v8a`, `x86_64` | `.apk` (Direct), `.aab` (Play Store) | Play App Signing (Play) / Release Key (Direct APK) (see [`sys-arch/27`](file:///home/irshad/Projects/siar/sys-arch/27-rust-driven-android-native-build-packaging-automation.md)) |
+| **Android** | `arm64-v8a`, `x86_64` | `.apk` (Direct), `.aab` (Play Store) | Play App Signing (Play) / Release Key (Direct APK) (see `Spec 27`) |
 
 ---
 
@@ -217,6 +217,6 @@ Verify Ed25519 / Minisign Signature with Hardcoded Public Key
 
 Before tagging a stable `1.0.0` release, the release pipeline enforces the following gates:
 1. **Clean-Machine Smoke Testing:** Validate packages on fresh, unconfigured VMs (Ubuntu, Fedora, Windows 11, clean macOS with Gatekeeper).
-2. **Database Migration Verification:** Test automated forward migration from all previous schema versions without data loss (see [`sys-arch/04`](file:///home/irshad/Projects/siar/sys-arch/04-offline-event-log-architecture.md)).
+2. **Database Migration Verification:** Test automated forward migration from all previous schema versions without data loss (see `Spec 04`).
 3. **Supply Chain Audit:** Zero high/critical advisories in `cargo audit` and strict license compliance in `cargo deny`.
 4. **Signature & Checksum Validation:** Automated CI step downloads uploaded public artifacts and verifies all signatures before publishing the release.
