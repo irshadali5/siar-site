@@ -3,16 +3,16 @@
 ## Resilient P2P Communication in Infrastructure-Denial & Emergency Scenarios
 
 > **Scope Note:** Low-level transport routing engines, multi-path scheduling, DTN store-carry-forward mechanics, BLE/Wi-Fi proximity drivers, emergency priority queues, embedded Linux node daemons, and E2EE cryptography are specified in:
-> - [`sys-arch/03`](file:///home/irshad/Projects/siar/sys-arch/03-transport-routing-policy-engine-architecture.md) — Transport & Routing Policy Engine
-> - [`sys-arch/06`](file:///home/irshad/Projects/siar/sys-arch/06-dtn-store-carry-forward-architecture.md) — DTN Store-Carry-Forward Architecture
-> - [`sys-arch/12`](file:///home/irshad/Projects/siar/sys-arch/12-multipath-networking-architecture.md) — Multipath Networking Architecture
-> - [`sys-arch/13`](file:///home/irshad/Projects/siar/sys-arch/13-battery-aware-scheduling-architecture.md) — Battery-Aware Scheduling Architecture
-> - [`sys-arch/14`](file:///home/irshad/Projects/siar/sys-arch/14-proximity-abstraction-architecture.md) — Proximity Abstraction (BLE / Wi-Fi Direct / Wi-Fi Aware)
-> - [`sys-arch/15`](file:///home/irshad/Projects/siar/sys-arch/15-qr-nfc-bootstrap-pairing-architecture.md) — QR & NFC Bootstrap Pairing Architecture
-> - [`sys-arch/17`](file:///home/irshad/Projects/siar/sys-arch/17-emergency-priority-classes-architecture.md) — Emergency Priority Classes Architecture
-> - [`sys-arch/18`](file:///home/irshad/Projects/siar/sys-arch/18-network-diagnostics-path-visualization-architecture.md) — Network Diagnostics & Path Visualization
-> - [`sys-arch/20`](file:///home/irshad/Projects/siar/sys-arch/20-embedded-linux-node-architecture.md) — Embedded Linux Node Architecture
-> - [`sys-arch/28`](file:///home/irshad/Projects/siar/sys-arch/28-production-security-e2ee-key-management-privacy-architecture.md) — Production Security & Key Management
+> - `Spec 03` — Transport & Routing Policy Engine
+> - `Spec 06` — DTN Store-Carry-Forward Architecture
+> - `Spec 12` — Multipath Networking Architecture
+> - `Spec 13` — Battery-Aware Scheduling Architecture
+> - `Spec 14` — Proximity Abstraction (BLE / Wi-Fi Direct / Wi-Fi Aware)
+> - `Spec 15` — QR & NFC Bootstrap Pairing Architecture
+> - `Spec 17` — Emergency Priority Classes Architecture
+> - `Spec 18` — Network Diagnostics & Path Visualization
+> - `Spec 20` — Embedded Linux Node Architecture
+> - `Spec 28` — Production Security & Key Management
 >
 > This document defines the **field operational workflows, deployment topologies, triage procedures, and operator protocols** for executing communications when central infrastructure is unavailable.
 
@@ -48,20 +48,20 @@ Tier 6: Critical Distress (Disaster / Search & Rescue)
 
 ### A. Civilian User Profile
 - **Default State:** Passive listening and opportunistic message forwarding.
-- **Power Policy:** Maximum battery preservation. Radio scans throttled according to battery level (see [`sys-arch/13`](file:///home/irshad/Projects/siar/sys-arch/13-battery-aware-scheduling-architecture.md)).
+- **Power Policy:** Maximum battery preservation. Radio scans throttled according to battery level (see `Spec 13`).
 - **Action Triggers:** Single-tap emergency SOS actions (`I'm Safe`, `Need Medical Help`, `Need Water/Food`, `Need Shelter`, `Report Hazard`).
-- **Privacy Controls:** Automatic rotating BLE identifiers (see [`sys-arch/14`](file:///home/irshad/Projects/siar/sys-arch/14-proximity-abstraction-architecture.md)) and configurable location fuzzing (exact, approximate 500m, or landmark-only).
+- **Privacy Controls:** Automatic rotating BLE identifiers (see `Spec 14`) and configurable location fuzzing (exact, approximate 500m, or landmark-only).
 
 ### B. First Responder / Field Triage Profile
 - **Default State:** Active disaster mesh coordination and triage channel listener.
 - **Power Policy:** Continuous scanning on supported hardware (vehicle power or portable power banks).
 - **Capabilities:**
-  - High-priority emergency broadcast override (see [`sys-arch/17`](file:///home/irshad/Projects/siar/sys-arch/17-emergency-priority-classes-architecture.md)).
+  - High-priority emergency broadcast override (see `Spec 17`).
   - Local emergency triage casualty tracking.
   - Authority alert signing and broadcast verification.
 
 ### C. Community Shelter / Fixed Node Profile
-- **Hardware:** Embedded Linux device (e.g., Raspberry Pi, OpenWrt router) with solar/battery backup (see [`sys-arch/20`](file:///home/irshad/Projects/siar/sys-arch/20-embedded-linux-node-architecture.md)).
+- **Hardware:** Embedded Linux device (e.g., Raspberry Pi, OpenWrt router) with solar/battery backup (see `Spec 20`).
 - **Role:** Autonomous DTN message repository and local emergency bulletin board hub.
 - **Uplink Behavior:** Acts as an automatic gateway if intermittent satellite (Starlink), cellular, or packet radio backhaul becomes available.
 
@@ -75,14 +75,14 @@ Civilian in Distress
         │
         ▼ (Presses "Need Medical Help")
 Structured Compact SOS Envelope Generated (< 128 Bytes)
-        │ (Signed with Account Root Key, sys-arch/02)
+        │ (Signed with Account Root Key, Spec 02)
         ▼
-Broadcast over BLE Beacon + Wi-Fi Aware NAN (P0 Priority, sys-arch/17)
+Broadcast over BLE Beacon + Wi-Fi Aware NAN (P0 Priority, Spec 17)
         │
         ├── Encountered by Passing Device (Mule)
         │       │
         │       ▼
-        │   Stored in DTN Vault (sys-arch/06) & Replicated to Next Peer
+        │   Stored in DTN Vault (Spec 06) & Replicated to Next Peer
         │
         └── Encountered by Shelter / Triage Node
                 │
@@ -129,8 +129,8 @@ In disaster zones without central servers, shelter nodes and mobile clients main
 └──────────────────────────────────────────────────────────────┘
 ```
 
-1. **Anti-Spam & Quota Discipline:** Local bulletin board entries enforce strict cryptographic signatures and size quotas to prevent denial-of-service on memory-constrained devices (see [`sys-arch/08`](file:///home/irshad/Projects/siar/sys-arch/08-resource-limits-backpressure-architecture.md)).
-2. **Authority Verification:** Public disaster alerts from official agencies require Ed25519 signature validation against pre-configured public authority keys or out-of-band QR trust bootstrap (see [`sys-arch/15`](file:///home/irshad/Projects/siar/sys-arch/15-qr-nfc-bootstrap-pairing-architecture.md) and [`sys-arch/28`](file:///home/irshad/Projects/siar/sys-arch/28-production-security-e2ee-key-management-privacy-architecture.md)).
+1. **Anti-Spam & Quota Discipline:** Local bulletin board entries enforce strict cryptographic signatures and size quotas to prevent denial-of-service on memory-constrained devices (see `Spec 08`).
+2. **Authority Verification:** Public disaster alerts from official agencies require Ed25519 signature validation against pre-configured public authority keys or out-of-band QR trust bootstrap (see `Spec 15` and `Spec 28`).
 
 ---
 
@@ -171,8 +171,8 @@ In disaster zones without central servers, shelter nodes and mobile clients main
 ## 6. Field Operator Safety & Operational Checklist
 
 Before entering an off-grid or disaster operation area:
-1. **Pre-Pair Critical Contacts:** Perform in-person QR code verification with team members and family while online or co-located (see [`sys-arch/15`](file:///home/irshad/Projects/siar/sys-arch/15-qr-nfc-bootstrap-pairing-architecture.md)).
+1. **Pre-Pair Critical Contacts:** Perform in-person QR code verification with team members and family while online or co-located (see `Spec 15`).
 2. **Pre-Cache Cryptographic Keys:** Ensure contact identity prekeys and public directories are synced locally.
-3. **Configure Battery Preservation Threshold:** Set battery governor to trigger aggressive low-power scanning when device battery falls below 20% (see [`sys-arch/13`](file:///home/irshad/Projects/siar/sys-arch/13-battery-aware-scheduling-architecture.md)).
-4. **Verify Storage Quotas:** Ensure DTN cache allocation has at least 500 MB available for emergency message carrying (see [`sys-arch/06`](file:///home/irshad/Projects/siar/sys-arch/06-dtn-store-carry-forward-architecture.md)).
+3. **Configure Battery Preservation Threshold:** Set battery governor to trigger aggressive low-power scanning when device battery falls below 20% (see `Spec 13`).
+4. **Verify Storage Quotas:** Ensure DTN cache allocation has at least 500 MB available for emergency message carrying (see `Spec 06`).
 5. **Verify Radio Permissions:** Verify Bluetooth and Wi-Fi Direct permissions are granted to avoid runtime permission prompts during critical events.
