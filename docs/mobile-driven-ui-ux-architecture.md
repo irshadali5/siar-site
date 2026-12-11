@@ -3,12 +3,12 @@
 ## Dioxus + Rust Mobile Core + Android Kotlin Platform Bridge
 
 > **Scope Note:** Low-level Android MediaCodec hardware surfaces, audio DSP pipelines, Android native build packaging (`xtask`), and backend cryptographic protocols are specified in:
-> - [`sys-arch/25`](file:///home/irshad/Projects/siar/sys-arch/25-android-direct-hardware-surface-zero-copy-media-architecture.md) — Android Direct Hardware Surface Zero-Copy Media Architecture
-> - [`sys-arch/26`](file:///home/irshad/Projects/siar/sys-arch/26-rust-first-audio-dsp-resampling-aec-ns-agc-architecture.md) — Rust-First Audio DSP Architecture
-> - [`sys-arch/27`](file:///home/irshad/Projects/siar/sys-arch/27-rust-driven-android-native-build-packaging-automation.md) — Rust-Driven Android Native Build & Packaging Automation
-> - [`sys-arch/13`](file:///home/irshad/Projects/siar/sys-arch/13-battery-aware-scheduling-architecture.md) — Battery-Aware Scheduling Architecture
-> - [`sys-arch/14`](file:///home/irshad/Projects/siar/sys-arch/14-proximity-abstraction-architecture.md) — Proximity Abstraction (BLE / Wi-Fi Direct / Wi-Fi Aware)
-> - [`sys-arch/31`](file:///home/irshad/Projects/siar/sys-arch/31-notifications-push-background-delivery-lifecycle-architecture.md) — Push & Background Delivery Lifecycle
+> - `Spec 25` — Android Direct Hardware Surface Zero-Copy Media Architecture
+> - `Spec 26` — Rust-First Audio DSP Architecture
+> - `Spec 27` — Rust-Driven Android Native Build & Packaging Automation
+> - `Spec 13` — Battery-Aware Scheduling Architecture
+> - `Spec 14` — Proximity Abstraction (BLE / Wi-Fi Direct / Wi-Fi Aware)
+> - `Spec 31` — Push & Background Delivery Lifecycle
 >
 > This document defines the **mobile-first UI/UX architecture, Dioxus component hierarchy, touch interactions, Android Kotlin bridge boundaries, iOS strategy, adaptive layouts (foldables/tablets), and mobile performance budgets**.
 
@@ -157,7 +157,7 @@ All views calculate dynamic padding from system insets (`status_bar_height`, `na
 
 ### B. Mobile Call UI & Picture-in-Picture (PiP)
 - Incoming call banner with instant Accept/Decline action buttons.
-- Active call screen displays local/remote zero-copy video surfaces (see [`sys-arch/25`](file:///home/irshad/Projects/siar/sys-arch/25-android-direct-hardware-surface-zero-copy-media-architecture.md)).
+- Active call screen displays local/remote zero-copy video surfaces (see `Spec 25`).
 - Navigating away from an active call automatically transitions into Android system Picture-in-Picture (PiP) window.
 
 ### C. Mobile Emergency SOS UX
