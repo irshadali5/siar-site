@@ -28,8 +28,6 @@ pub fn build_router() -> Router {
         .route("/roadmap", get(roadmap_page))
         .route("/portal", get(portal_page))
         .route("/docs", get(docs_hub_page))
-        .route("/docs/sys-arch", get(sys_arch_index))
-        .route("/docs/sys-arch/{*file}", get(sys_arch_file))
         .route("/docs/wiki", get(wiki_index))
         .route("/docs/wiki/{*file}", get(wiki_file))
         .route("/docs/articles", get(articles_index))
@@ -83,8 +81,8 @@ async fn guide_page() -> impl IntoResponse {
                 ..PageCard::new("Step 03 • Off-Grid Mesh", "Enable Multi-Transport DTN", "Route encrypted bundles over BLE 5.4, Wi-Fi Direct, and LoRa 915MHz when internet backhaul is unavailable.")
             },
             PageCard {
-                cta_href: "/docs/sys-arch/ui-ux-16-backup-restore-export-migration-architecture.md",
-                cta_label: "Backup Architecture",
+                cta_href: "/docs/wiki/10-Crash-Recovery-and-Data-Portability.md",
+                cta_label: "Backup & Recovery Guide",
                 ..PageCard::new("Step 04 • Anti-Forensics", "Encrypted Backup & Panic Purge", "Split recovery keys with Shamir Secret Sharing and configure duress PINs to zeroize SQLCipher state.")
             },
         ],
@@ -127,8 +125,8 @@ async fn plugins_page() -> impl IntoResponse {
                 ..PageCard::new("Storage Plugin", "IPFS / Sneakernet Exporter", "Packages encrypted DTN bundles into deterministic CAR archives for USB drive or SD-card ferrying.")
             },
         ],
-        footer_href: "/docs/sys-arch/24-plugin-module-ecosystem-architecture.md",
-        footer_label: "Read Plugin Architecture Spec",
+        footer_href: "/docs/wiki/18-Protocol-Extensions-and-WASM-Plugins.md",
+        footer_label: "Read Plugin & Extension Guide",
     })
 }
 
@@ -155,8 +153,8 @@ async fn verify_page() -> impl IntoResponse {
                 ..PageCard::new("CLI Verification", "Verify Release Signature", "")
             },
             PageCard {
-                cta_href: "/docs/sys-arch/03-cryptographic-supply-chain-signing-and-verification.md",
-                cta_label: "Read Signing Spec",
+                cta_href: "/docs/wiki/03-Cryptographic-Engine-and-Key-Management.md",
+                cta_label: "Read Cryptographic Engine Guide",
                 ..PageCard::new("Architecture", "SLSA Level 3 Provenance", "Inspect how SIAR builds deterministic musl binaries and verifies artifacts in the browser and CLI.")
             },
         ],
@@ -203,8 +201,8 @@ async fn offline_page() -> impl IntoResponse {
                 ..PageCard::new("Sneakernet Bundle", "Air-Gapped Mirror Kit", "Contains static binaries, F-Droid APK repo, and full markdown documentation for offline communities.")
             },
             PageCard {
-                cta_href: "/docs/sys-arch/08-offline-first-mirroring-survivable-archives-and-emergency-portal.md",
-                cta_label: "Read Offline Spec",
+                cta_href: "/docs/wiki/23-Off-Grid-Survival-and-Field-Operations-Guide.md",
+                cta_label: "Read Field Operations Guide",
                 ..PageCard::new("Specification", "Emergency Portal Architecture", "Learn how local solar repeaters broadcast SIAR installers over ad-hoc Wi-Fi.")
             },
         ],
@@ -244,9 +242,9 @@ async fn roadmap_page() -> impl IntoResponse {
         subtitle: "Phased rollout of the pure-Rust mesh core, mobile/desktop clients, and global edge distribution.",
         columns: 2,
         cards: vec![
-            PageCard::new("Phase 1 • Complete", "Identity, OpenMLS & Event Log", "Ed25519 multi-device identity, RFC 9420 group ratcheting, and crash-safe SQLCipher outbox."),
-            PageCard::new("Phase 2 • Active", "Multi-Transport & DTN Routing", "Autonomous switching across QUIC, BLE 5.4, Wi-Fi Direct, and LoRa store-carry-forward bundles."),
-            PageCard::new("Phase 3 • Upcoming", "Native Clients & Hardware DSP", "Dioxus desktop shell, Jetpack Compose Android client, and Rust-first real-time audio/video DSP."),
+            PageCard::new("Phase 1 • Complete", "Identity, OpenMLS & Event Log", "Ed25519 multi-device identity, RFC 9420 group ratcheting, crash recovery, and offline event log."),
+            PageCard::new("Phase 2 • Active", "DTN, Power & Daemon Runtime", "Store-carry-forward bundles, battery-aware scheduling, headless daemon runtime, and proximity pairing."),
+            PageCard::new("Phase 3 • Active", "Slint Desktop & Audio DSP", "Native Slint desktop client, Rust-first audio DSP (sonora AEC/AGC, RNNoise), and Android/FFI bindings."),
             PageCard::new("Phase 4 • Planned", "WASM Plugin Ecosystem", "Capability-sandboxed third-party protocol extensions and field-ready solar repeater kits."),
         ],
         footer_href: "",
@@ -285,8 +283,7 @@ async fn portal_page() -> impl IntoResponse {
 async fn docs_hub_page() -> impl IntoResponse {
     HtmlTemplate(DocsHubTemplate {
         page_title: "SIAR Developer Portal & Markdown Documentation Hub",
-        page_description: "Browse and search all SIAR architecture specifications, technical wiki guides, and design documents.",
-        sys_arch_count: count_collection("sys-arch"),
+        page_description: "Browse and search all SIAR technical wiki guides and design documents.",
         wiki_count: count_collection("wiki"),
         articles_count: count_collection("articles"),
         total_count: DOCS.len(),
@@ -307,14 +304,6 @@ async fn htmx_docs_search(Query(params): Query<SearchQuery>) -> impl IntoRespons
         query: params.q,
         results,
     })
-}
-
-async fn sys_arch_index(headers: HeaderMap) -> Response {
-    render_doc_collection("sys-arch", "System Architecture", "", headers).await
-}
-
-async fn sys_arch_file(Path(file): Path<String>, headers: HeaderMap) -> Response {
-    render_doc_collection("sys-arch", "System Architecture", &file, headers).await
 }
 
 async fn wiki_index(headers: HeaderMap) -> Response {
