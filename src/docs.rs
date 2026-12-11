@@ -19,7 +19,6 @@ pub fn render_markdown(md: &str) -> String {
 }
 
 /// Return all docs belonging to a logical UI collection:
-/// - "sys-arch" -> collection == "sys-arch"
 /// - "wiki" -> collection == "wiki"
 /// - "articles" -> collection == "docs" || collection == "root"
 pub fn collection_docs(collection: &str) -> Vec<&'static DocEntry> {
