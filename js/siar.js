@@ -2,17 +2,42 @@
   var raf = null;
   var resizeBound = false;
   var mediaBound = false;
+  var visBound = false;
   var MOON_PATH = 'M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-2.98 0-5.4-2.42-5.4-5.4 0-1.81.89-3.42 2.26-4.4-.44-.06-.9-.1-1.36-.1z';
   var SUN_PATH = 'M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0-5a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0V3a1 1 0 0 1 1-1zm0 16a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0v-2a1 1 0 0 1 1-1zm9-7a1 1 0 0 1-1 1h-2a1 1 0 1 1 0-2h2a1 1 0 0 1 1 1zM5 12a1 1 0 0 1-1 1H2a1 1 0 1 1 0-2h2a1 1 0 0 1 1 1zm13.66 6.66a1 1 0 0 1-1.41 0l-1.42-1.42a1 1 0 1 1 1.42-1.41l1.41 1.41a1 1 0 0 1 0 1.42zM7.76 7.76a1 1 0 0 1-1.42 0L4.93 6.34a1 1 0 0 1 1.41-1.41l1.42 1.41a1 1 0 0 1 0 1.42zm9.9-1.42-1.42 1.42a1 1 0 1 1-1.41-1.42l1.41-1.41a1 1 0 1 1 1.42 1.41zM7.76 16.24l-1.42 1.42a1 1 0 1 1-1.41-1.42l1.41-1.41a1 1 0 1 1 1.42 1.41z';
 
-  function getActiveTheme() {
-    var saved = localStorage.getItem('siar-theme');
-    if (saved === 'light' || saved === 'dark') return saved;
+  function readStoredTheme() {
+    try {
+      var v = localStorage.getItem('siar-theme');
+      return v === 'light' || v === 'dark' ? v : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function writeStoredTheme(val) {
+    try {
+      if (val) localStorage.setItem('siar-theme', val);
+      else localStorage.removeItem('siar-theme');
+    } catch (e) {}
+  }
+
+  function getSystemTheme() {
     return window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  }
+
+  function getActiveTheme() {
+    return readStoredTheme() || getSystemTheme();
   }
 
   function syncThemeUI() {
     var theme = getActiveTheme();
+    var saved = readStoredTheme();
+    if (saved) {
+      document.documentElement.dataset.theme = saved;
+    } else {
+      delete document.documentElement.dataset.theme;
+    }
     var icon = document.getElementById('themeIcon');
     if (icon) {
       var p = icon.querySelector('path');
@@ -21,7 +46,73 @@
     var btn = document.getElementById('btnToggleTheme');
     if (btn) {
       btn.setAttribute('title', theme === 'light' ? 'Switch to Dark Mode' : 'Switch to Light Mode');
+      btn.setAttribute('aria-pressed', theme === 'light' ? 'true' : 'false');
     }
+    var meta = document.getElementById('themeColorMeta');
+    if (meta) {
+      meta.setAttribute('content', theme === 'light' ? '#f8fafc' : '#090b10');
+    }
+  }
+
+  function syncActiveNav() {
+    var path = window.location.pathname || '/';
+    var morePaths = ['/simulator', '/plugins', '/verify', '/infra', '/roadmap', '/offline', '/pipeline', '/portal'];
+    var isMore = morePaths.some(function (p) { return path === p || path.indexOf(p + '/') === 0; });
+
+    document.querySelectorAll('.nav-link, .mobile-tab[href], .mobile-sheet-item[href]').forEach(function (el) {
+      var href = el.getAttribute('href');
+      var active = href === '/'
+        ? path === '/'
+        : (path === href || path.indexOf(href + '/') === 0);
+      if (active) {
+        el.classList.add('active');
+        el.setAttribute('aria-current', 'page');
+      } else {
+        el.classList.remove('active');
+        el.removeAttribute('aria-current');
+      }
+    });
+
+    var moreBtn = document.getElementById('mobileMoreBtn');
+    if (moreBtn) {
+      moreBtn.classList.toggle('active', isMore);
+    }
+  }
+
+  function closeMobileSheet() {
+    var sheet = document.getElementById('mobileSheet');
+    var scrim = document.getElementById('mobileSheetScrim');
+    if (sheet) sheet.classList.remove('open');
+    if (scrim) scrim.classList.remove('open');
+    document.body.classList.remove('sheet-open');
+  }
+
+  function openMobileSheet() {
+    var sheet = document.getElementById('mobileSheet');
+    var scrim = document.getElementById('mobileSheetScrim');
+    if (sheet) sheet.classList.add('open');
+    if (scrim) scrim.classList.add('open');
+    document.body.classList.add('sheet-open');
+  }
+
+  function bindCopyButtons() {
+    document.querySelectorAll('.copy-btn').forEach(function (btn) {
+      if (btn.dataset.b) return;
+      btn.dataset.b = 1;
+      btn.onclick = function () {
+        var text = btn.getAttribute('data-copy');
+        if (!text && btn.closest('.code-box')) {
+          var first = btn.closest('.code-box').querySelector('span, code');
+          text = first ? first.textContent.trim() : '';
+        }
+        if (!text || !navigator.clipboard) return;
+        navigator.clipboard.writeText(text).then(function () {
+          var orig = btn.textContent;
+          btn.textContent = 'Copied';
+          setTimeout(function () { btn.textContent = orig; }, 1600);
+        }).catch(function () {});
+      };
+    });
   }
 
   function setupCanvas() {
@@ -50,10 +141,11 @@
       { x: w * 0.84, y: h * 0.68, vx: -0.21, vy: 0.14, l: 'LORA-915', c: isLight ? '#d97706' : '#fbbf24' }
     ];
     var t = 0;
+    var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     function draw() {
       ctx.clearRect(0, 0, w, h);
-      t += 0.018;
+      if (!reducedMotion) t += 0.018;
       var lightNow = getActiveTheme() === 'light';
       for (var i = 0; i < nodes.length; i++) {
         var n = nodes[i];
@@ -99,27 +191,26 @@
         ctx.font = '10px ui-monospace,monospace';
         ctx.fillText(nd.l, nd.x + 9, nd.y + 3);
       }
-      raf = requestAnimationFrame(draw);
+      if (!reducedMotion && !document.hidden) {
+        raf = requestAnimationFrame(draw);
+      }
     }
     draw();
   }
 
   function boot() {
-    var saved = localStorage.getItem('siar-theme');
-    if (saved === 'light' || saved === 'dark') {
-      document.documentElement.dataset.theme = saved;
-    } else {
-      delete document.documentElement.dataset.theme;
-    }
     syncThemeUI();
+    syncActiveNav();
+    bindCopyButtons();
+    closeMobileSheet();
 
     var b = document.getElementById('btnToggleTheme');
     if (b && !b.dataset.b) {
       b.dataset.b = 1;
       b.onclick = function () {
         var next = getActiveTheme() === 'light' ? 'dark' : 'light';
-        document.documentElement.dataset.theme = next;
-        localStorage.setItem('siar-theme', next);
+        // Follow system again when user toggles back to OS preference
+        writeStoredTheme(next === getSystemTheme() ? null : next);
         syncThemeUI();
         setupCanvas();
       };
@@ -130,7 +221,7 @@
       var mq = window.matchMedia('(prefers-color-scheme: light)');
       if (mq.addEventListener) {
         mq.addEventListener('change', function () {
-          if (!localStorage.getItem('siar-theme')) {
+          if (!readStoredTheme()) {
             syncThemeUI();
             setupCanvas();
           }
@@ -157,6 +248,32 @@
     }
     if (l) l.classList.remove('open');
 
+    var moreBtn = document.getElementById('mobileMoreBtn');
+    var sheetClose = document.getElementById('mobileSheetClose');
+    var scrim = document.getElementById('mobileSheetScrim');
+    if (moreBtn && !moreBtn.dataset.b) {
+      moreBtn.dataset.b = 1;
+      moreBtn.onclick = openMobileSheet;
+    }
+    if (sheetClose && !sheetClose.dataset.b) {
+      sheetClose.dataset.b = 1;
+      sheetClose.onclick = closeMobileSheet;
+    }
+    if (scrim && !scrim.dataset.b) {
+      scrim.dataset.b = 1;
+      scrim.onclick = closeMobileSheet;
+    }
+
+    var docsToggle = document.getElementById('docsSidebarToggle');
+    var docsSidebar = document.getElementById('docsSidebar');
+    if (docsToggle && docsSidebar && !docsToggle.dataset.b) {
+      docsToggle.dataset.b = 1;
+      docsToggle.onclick = function () {
+        var isOpen = docsSidebar.classList.toggle('open');
+        docsToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      };
+    }
+
     setupCanvas();
     if (!resizeBound) {
       resizeBound = true;
@@ -164,6 +281,13 @@
       window.addEventListener('resize', function () {
         clearTimeout(timer);
         timer = setTimeout(setupCanvas, 150);
+      });
+    }
+    if (!visBound) {
+      visBound = true;
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden && raf) { cancelAnimationFrame(raf); raf = null; }
+        else if (!document.hidden) setupCanvas();
       });
     }
   }
