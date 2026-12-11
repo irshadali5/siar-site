@@ -2,13 +2,13 @@
 
 ## Pure Rust Core + Platform Native Decoding Policy
 
-> **Scope Note:** Blob storage, content-addressed chunking, BLAKE3 deduplication, and encrypted transport are specified in [`sys-arch/05-robust-file-blob-subsystem-architecture.md`](file:///home/irshad/Projects/siar/sys-arch/05-robust-file-blob-subsystem-architecture.md). This document defines the image codec, software decoding, thumbnail generation, and memory sandboxing policy.
+> **Scope Note:** Blob storage, content-addressed chunking, BLAKE3 deduplication, and encrypted transport are specified in `Spec 05`. This document defines the image codec, software decoding, thumbnail generation, and memory sandboxing policy.
 
 ---
 
 ## 1. Core Codec Policy
 
-For a private messaging application, image codecs are required for formats the application decodes, displays, resizes, compresses, or generates. Unlike realtime video calls (which require negotiated codecs and hardware acceleration, see [`sys-arch/25`](file:///home/irshad/Projects/siar/sys-arch/25-android-direct-hardware-surface-zero-copy-media-architecture.md) and [`sys-arch/29`](file:///home/irshad/Projects/siar/sys-arch/29-realtime-calls-media-session-protocol-architecture.md)), image files are immutable attachments that do not require peer-to-peer codec negotiation. If Alice sends a JPEG, Bob receives that JPEG file as an encrypted blob.
+For a private messaging application, image codecs are required for formats the application decodes, displays, resizes, compresses, or generates. Unlike realtime video calls (which require negotiated codecs and hardware acceleration, see `Spec 25` and `Spec 29`), image files are immutable attachments that do not require peer-to-peer codec negotiation. If Alice sends a JPEG, Bob receives that JPEG file as an encrypted blob.
 
 ### Supported Format Matrix
 
@@ -28,7 +28,7 @@ For a private messaging application, image codecs are required for formats the a
 All incoming image data must be parsed through safe, memory-bounded decoders before rendering in the Dioxus UI:
 
 ```text
-Incoming Encrypted Blob (from sys-arch/05)
+Incoming Encrypted Blob (from Spec 05)
                 │
                 ▼
       AEAD Decryption to Temp Buffer
